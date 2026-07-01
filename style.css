@@ -1,0 +1,228 @@
+.root {
+  --cor-texto: #ffffff;
+  --borda-vidro: rgba(255, 255, 255, 0.3);
+  --fundo-vidro: rgba(255, 255, 255, 0.15);
+  --fundo-input: rgba(255, 255, 255, 0.1);
+  --raio: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') ;
+  position: relative;
+}
+
+.topo-pagina {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+}
+
+.menu-hamburguer {
+  color: #ffffff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.cartao {
+  width: 100%;
+  max-width: 500px;
+  background: var(--fundo-vidro);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--borda-vidro);
+  border-radius: var(--raio);
+  padding: 60px 50px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.btn-fechar {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.btn-fechar:hover {
+  color: #ffffff;
+}
+
+h1 {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.subtitulo {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  text-align: center;
+  margin-top: -25px;
+  margin-bottom: 30px;
+}
+
+.campo {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.campo input {
+  width: 100%;
+  padding: 16px 50px 16px 20px;
+  font-size: 1.05rem;
+  background: var(--fundo-input);
+  border: 1px solid var(--borda-vidro);
+  border-radius: 30px;
+  color: var(--cor-texto);
+  outline: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.campo input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.campo input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+}
+
+.campo .icone-input {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.15rem;
+  pointer-events: none;
+}
+
+.opcoes-login {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+}
+
+.lembrar-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.lembrar-me input {
+  accent-color: #ffffff;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.esqueceu-link {
+  color: var(--cor-texto);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+.esqueceu-link:hover {
+  border-bottom-color: #ffffff;
+}
+
+.botao {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #000000;
+  background: #ffffff;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+.botao:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+.botao:active {
+  transform: scale(0.98);
+}
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mensagem {
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  text-align: center;
+  display: none;
+}
+.mensagem.erro {
+  display: block;
+  background: rgba(220, 38, 38, 0.3);
+  color: #ffcccc;
+  border: 1px solid rgba(220, 38, 38, 0.4);
+}
+.mensagem.sucesso {
+  display: block;
+  background: rgba(21, 128, 61, 0.3);
+  color: #ccffdd;
+  border: 1px solid rgba(21, 128, 61, 0.4);
+}
+
+.rodape-link {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--cor-texto);
+}
+
+.rodape-link a {
+  color: var(--cor-texto);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.painel-info {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--borda-vidro);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  text-align: center;
+}
+.painel-info strong {
+  color: #ffffff;
+  text-decoration: underline;
+}

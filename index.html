@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="cartao">
+    <button class="btn-fechar">✕</button>
+
+    <h1>Login</h1>
+
+    <div id="mensagem" class="mensagem"></div>
+
+    <form id="formLogin">
+      <div class="campo">
+        <input type="email" id="email" placeholder="Email" required>
+      </div>
+
+      <div class="campo">
+        <input type="password" id="senha" placeholder="Password" required>
+      </div>
+
+      <div class="opcoes-login">
+        <label class="lembrar-me">
+          <input type="checkbox" id="lembrar">
+          <span>Remember me</span>
+        </label>
+        <a href="#" class="esqueceu-link">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="botao" id="btnEntrar">Login</button>
+    </form>
+
+    <p class="rodape-link">
+      Não tem uma conta? <a href="cadastro.html">Cadastra-se</a>
+    </p>
+  </main>
+
+  <script type="module">
+    import { auth } from "./firebase-config.js";
+    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+    import { traduzirErro } from "./mensagens.js";
+
+    const form     = document.getElementById("formLogin");
+    const btn      = document.getElementById("btnEntrar");
+    const caixaMsg = document.getElementById("mensagem");
+
+    function mostrar(texto, tipo) {
+      caixaMsg.textContent = texto;
+      caixaMsg.className = "mensagem " + tipo;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value;
+
+      btn.disabled = true;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, senha);
+
+        // 1) Mostra a mensagem de sucesso estilizada na tela
+        mostrar("Login realizado com sucesso!", "sucesso");
+
+        // 2) Dispara o alert nativo e redireciona após clicar em "OK"
+        setTimeout(() => {
+          alert("Olá! Login feito com sucesso.");
+          window.location.href = "painel.html";
+        }, 100);
+
+      } catch (erro) {
+        console.error(erro);
+        const msgTraduzida = traduzirErro(erro.code);
+        
+        // 1) Mostra o erro na caixa visual de vidro fosco
+        mostrar(msgTraduzida, "erro");
+        
+        // 2) Dispara o alert semelhante para erro de login
+        alert("Olá! Erro ao fazer login: " + msgTraduzida);
+        
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
